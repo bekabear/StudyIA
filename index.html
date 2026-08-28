@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>StudyIA</title>
+
+    <!-- Fonte do tema Kids -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================
+           VARIÁVEIS PADRÃO - TEMA TEEN / PRO
+        ========================================= */
+
+        :root {
+            --bg: #0b1020;
+            --phone: #12182f;
+            --card: #1c2445;
+            --card2: #252f57;
+            --text: #ffffff;
+            --text-soft: #b8c0dc;
+
+            --primary: #6c3cff;
+            --secondary: #00d4ff;
+
+            --header:
+                linear-gradient(
+                    135deg,
+                    #6c3cff,
+                    #00d4ff
+                );
+
+            --shadow:
+                rgba(0, 0, 0, .35);
+
+            --success: #6bcb77;
+            --warning: #ffd93d;
+            --danger: #ff7a7a;
+        }
+
+
+        /* =========================================
+           TEMA KIDS
+        ========================================= */
+
+        body.kids {
+            --bg: #8ec5ff;
+            --phone: #f8fbff;
+            --card: #ffffff;
+            --card2: #eef5ff;
+            --text: #444444;
+            --text-soft: #666666;
+
+            --primary: #7b61ff;
+            --secondary: #4cc9f0;
+
+            --header:
+                linear-gradient(
+                    135deg,
+                    #7b61ff,
+                    #4cc9f0
+                );
+
+            --shadow:
+                rgba(0, 0, 0, .15);
+
+            --success: #6bcb77;
+            --warning: #ffd93d;
+        }
+
+
+        /* =========================================
+           TEMA CLARO TEEN
+        ========================================= */
+
+        body.light {
+            --bg: #eef4ff;
+            --phone: #ffffff;
+            --card: #f8faff;
+            --card2: #e6eeff;
+            --text: #1c2445;
+            --text-soft: #64708d;
+
+            --header:
+                linear-gradient(
+                    135deg,
+                    #7b61ff,
+                    #4cc9f0
+                );
+
+            --shadow:
+                rgba(0, 0, 0, .15);
+        }
+
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+        ========================================= */
+
+        body {
+            background: var(--bg);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+
+            color: var(--text);
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            transition:
+                background .4s,
+                color .4s;
+        }
+
+
+        body.kids {
+            font-family:
+                "Baloo 2",
+                cursive;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =========================================
+           TELA DE BOAS-VINDAS
+        ========================================= */
+
+        #welcome {
+            width: 390px;
+            min-height: 650px;
+
+            padding: 35px;
+
+            border-radius: 35px;
+
+            background: var(--phone);
+
+            box-shadow:
+                0 0 40px var(--shadow);
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            gap: 18px;
+        }
+
+
+        .welcome-logo {
+            font-size: 42px;
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7b61ff,
+                    #00d4ff
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .welcome-mascot {
+            font-size: 90px;
+
+            animation:
+                jump 2s infinite;
+        }
+
+
+        .welcome-text {
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+
+        #idade {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background: var(--card2);
+
+            color: var(--text);
+
+            outline: none;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================================
+           APP
+        ========================================= */
+
+        #app {
+            display: none;
+        }
+
+
+        /* =========================================
+           MODELO DE CELULAR
+        ========================================= */
+
+        .phone {
+            width: 390px;
+            height: 844px;
+
+            max-height: 95vh;
+
+            background: var(--phone);
+
+            border-radius: 35px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            box-shadow:
+                0 0 40px var(--shadow);
+
+            transition: .4s;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+            padding: 25px;
+
+            background: var(--header);
+
+            position: relative;
+
+            color: white;
+        }
+
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+
+        .subtitle {
+            font-size: 14px;
+
+            margin-top: 5px;
+
+            opacity: .9;
+        }
+
+
+        /* =========================================
+           PERFIL NO HEADER
+        ========================================= */
+
+        .profile-bar {
+            margin-top: 14px;
+
+            display: flex;
+            justify-content: space-around;
+
+            background:
+                rgba(255, 255, 255, .16);
+
+            padding: 10px;
+
+            border-radius: 15px;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           BOTÃO DE TEMA
+        ========================================= */
+
+        .theme-btn {
+            position: absolute;
+
+            top: 20px;
+            right: 20px;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            transition: .3s;
+        }
+
+
+        .theme-btn:hover {
+            transform: rotate(20deg) scale(1.05);
+        }
+
+
+        /* =========================================
+           TELAS
+        ========================================= */
+
+        .screen {
+            display: none;
+
+            padding: 20px;
+
+            height: 650px;
+
+            overflow-y: auto;
+
+            padding-bottom: 90px;
+        }
+
+
+        .screen.active {
+            display: block;
+        }
+
+
+        /* =========================================
+           CARDS
+        ========================================= */
+
+        .card {
+            background: var(--card);
+
+            padding: 17px;
+
+            border-radius: 18px;
+
+            margin-bottom: 15px;
+
+            box-shadow:
+                0 6px 18px
+                rgba(0, 0, 0, .08);
+
+            transition: .3s;
+        }
+
+
+        body.kids .card {
+            border-radius: 25px;
+        }
+
+
+        .card:hover {
+            transform:
+                translateY(-2px);
+        }
+
+
+        .card h2,
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+
+        .soft-text {
+            color: var(--text-soft);
+        }
+
+
+        /* =========================================
+           MASCOTE
+        ========================================= */
+
+        .mascot {
+            font-size: 75px;
+
+            text-align: center;
+
+            animation:
+                jump 2s infinite;
+        }
+
+
+        @keyframes jump {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-10px);
+            }
+
+        }
+
+
+        /* =========================================
+           BARRA DE PROGRESSO
+        ========================================= */
+
+        .progress {
+            height: 14px;
+
+            background:
+                rgba(150, 150, 150, .2);
+
+            border-radius: 50px;
+
+            overflow: hidden;
+
+            margin-top: 12px;
+        }
+
+
+        .bar {
+            width: 65%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            border-radius: 50px;
+
+            animation:
+                load 1.5s ease;
+        }
+
+
+        @keyframes load {
+
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 65%;
+            }
+
+        }
+
+
+        /* =========================================
+           MATÉRIAS
+        ========================================= */
+
+        .subject {
+            background: var(--card2);
+
+            padding: 13px;
+
+            border-radius: 14px;
+
+            margin-top: 10px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        body.kids .subject {
+            border-radius: 18px;
+        }
+
+
+        .subject:hover {
+            transform:
+                scale(1.02);
+        }
+
+
+        /* =========================================
+           BOTÕES
+        ========================================= */
+
+        .btn,
+        .mainbtn {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: var(--primary);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            margin-top: 10px;
+
+            transition: .3s;
+        }
+
+
+        body.kids .btn,
+        body.kids .mainbtn {
+            border-radius: 18px;
+        }
+
+
+        .btn:hover,
+        .mainbtn:hover {
+            transform:
+                translateY(-2px);
+
+            filter:
+                brightness(1.1);
+        }
+
+
+        /* =========================================
+           QUIZ
+        ========================================= */
+
+        .quiz-question {
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin: 20px 0;
+        }
+
+
+        .result {
+            text-align: center;
+
+            margin-top: 15px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            min-height: 25px;
+        }
+
+
+        /* =========================================
+           CHAT IA
+        ========================================= */
+
+        .chat {
+            height: 340px;
+
+            overflow-y: auto;
+
+            padding-right: 5px;
+        }
+
+
+        .msg {
+            padding: 11px;
+
+            margin: 8px 0;
+
+            border-radius: 14px;
+
+            max-width: 90%;
+
+            line-height: 1.4;
+        }
+
+
+        .user {
+            background: var(--primary);
+
+            color: white;
+
+            margin-left: auto;
+        }
+
+
+        .bot {
+            background: var(--card2);
+        }
+
+
+        .chat-input {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            margin-top: 12px;
+
+            background: var(--card2);
+
+            color: var(--text);
+
+            outline: none;
+        }
+
+
+        /* =========================================
+           POMODORO
+        ========================================= */
+
+        .timer {
+            font-size: 58px;
+
+            text-align: center;
+
+            margin: 30px 0;
+
+            font-weight: bold;
+
+            color: var(--primary);
+        }
+
+
+        .pomodoro-buttons {
+            display: flex;
+
+            gap: 8px;
+        }
+
+
+        .pomodoro-buttons button {
+            flex: 1;
+        }
+
+
+        /* =========================================
+           FLASHCARD
+        ========================================= */
+
+        .flashcard {
+            height: 220px;
+
+            perspective: 1000px;
+
+            cursor: pointer;
+        }
+
+
+        .flash-inner {
+            position: relative;
+
+            width: 100%;
+            height: 100%;
+
+            transition: 1s;
+
+            transform-style:
+                preserve-3d;
+        }
+
+
+        .flashcard.flip .flash-inner {
+            transform:
+                rotateY(180deg);
+        }
+
+
+        .front,
+        .back {
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            backface-visibility:
+                hidden;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background: var(--card2);
+
+            font-size: 20px;
+        }
+
+
+        .back {
+            background: var(--primary);
+
+            color: white;
+
+            transform:
+                rotateY(180deg);
+        }
+
+
+        /* =========================================
+           RECOMPENSAS
+        ========================================= */
+
+        .reward {
+            font-size: 80px;
+
+            text-align: center;
+
+            animation:
+                pulse 2s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            50% {
+                transform:
+                    scale(1.1);
+            }
+
+        }
+
+
+        .badge {
+            display: inline-block;
+
+            background: var(--warning);
+
+            color: #333;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           ESTATÍSTICAS
+        ========================================= */
+
+        .stat {
+            font-size: 55px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+            margin: 20px 0;
+
+            color: var(--primary);
+        }
+
+
+        /* =========================================
+           PERFIL
+        ========================================= */
+
+        .avatar {
+            font-size: 85px;
+
+            text-align: center;
+        }
+
+
+        .profile-info p {
+            margin-top: 10px;
+
+            padding: 10px;
+
+            background: var(--card2);
+
+            border-radius: 12px;
+        }
+
+
+        /* =========================================
+           MENU INFERIOR
+        ========================================= */
+
+        .bottom {
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+
+            background: var(--card);
+
+            display: flex;
+
+            justify-content: space-around;
+
+            padding: 13px 8px;
+
+            box-shadow:
+                0 -5px 18px
+                rgba(0, 0, 0, .08);
+        }
+
+
+        .nav {
+            background: none;
+
+            border: none;
+
+            color: var(--text);
+
+            font-size: 11px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+
+        .nav:hover {
+            color: var(--primary);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =========================================
+           RESPONSIVIDADE
+        ========================================= */
+
+        @media (max-width: 450px) {
+
+            body {
+                align-items: flex-start;
+            }
+
+            .phone {
+                width: 100%;
+                height: 100vh;
+                max-height: none;
+
+                border-radius: 0;
+            }
+
+            #welcome {
+                width: 100%;
+                min-height: 100vh;
+
+                border-radius: 0;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         TELA DE ESCOLHA DE IDADE
+    ========================================= -->
+
+    <div id="welcome">
+
+        <div class="welcome-mascot">
+            📚🤖
+        </div>
+
+        <h1 class="welcome-logo">
+            StudyIA
+        </h1>
+
+        <p class="welcome-text">
+            Seu companheiro inteligente para aprender,
+            estudar e conquistar novos conhecimentos!
+        </p>
+
+        <input
+            type="number"
+            id="idade"
+            min="1"
+            max="100"
+            placeholder="Digite sua idade"
+        >
+
+        <button
+            class="mainbtn"
+            onclick="entrar()"
+        >
+            Continuar 🚀
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================================
+         APLICATIVO
+    ========================================= -->
+
+    <div id="app">
+
+        <div class="phone">
+
+
+            <!-- =====================================
+                 HEADER
+            ====================================== -->
+
+            <div class="header">
+
+                <button
+                    id="themeBtn"
+                    class="theme-btn"
+                    onclick="toggleTheme()"
+                >
+                    🌙
+                </button>
+
+
+                <div class="logo">
+                    📚 StudyIA
+                </div>
+
+
+                <div
+                    class="subtitle"
+                    id="subtitle"
+                >
+                    Estude com Inteligência Artificial
+                </div>
+
+
+                <div class="profile-bar">
+
+                    <div>
+                        ⭐
+                        <span id="estrelas">
+                            120
+                        </span>
+                    </div>
+
+                    <div>
+                        🏅 Nível
+                        <span id="nivel">
+                            3
+                        </span>
+                    </div>
+
+                    <div>
+                        🔥 7 dias
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 HOME
+            ====================================== -->
+
+            <div
+                class="screen active"
+                id="home"
+            >
+
+                <div class="card">
+
+                    <div
+                        class="mascot"
+                        id="mascot"
+                    >
+                        🐻
+                    </div>
+
+                    <h2 id="welcomeName">
+                        Olá, estudante!
+                    </h2>
+
+                    <p class="soft-text">
+                        Pronto para uma nova jornada
+                        de aprendizagem?
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        🎯 Missão do Dia
+                    </h3>
+
+                    <p>
+                        Concluir 5 atividades de estudo.
+                    </p>
+
+                    <div class="progress">
+
+                        <div class="bar"></div>
+
+                    </div>
+
+                    <p
+                        class="soft-text"
+                        style="margin-top:10px"
+                    >
+                        65% concluído
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        🤖 Sugestão da IA
+                    </h3>
+
+                    <p>
+                        Comece revisando um conteúdo
+                        e depois teste seus conhecimentos
+                        com o Quiz!
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        📚 Matérias
+                    </h3>
+
+
+                    <div class="subject">
+
+                        <span>
+                            🧮 Matemática
+                        </span>
+
+                        <span>
+                            80%
+                        </span>
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        <span>
+                            📖 Português
+                        </span>
+
+                        <span>
+                            65%
+                        </span>
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        <span>
+                            🔬 Ciências
+                        </span>
+
+                        <span>
+                            90%
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 QUIZ
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="quiz"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        🎮 Quiz
+                    </h2>
+
+                    <p class="soft-text">
+                        Responda corretamente e ganhe estrelas!
+                    </p>
+
+
+                    <div class="quiz-question">
+
+                        Quanto é 5 + 3?
+
+                    </div>
+
+
+                    <button
+                        class="btn"
+                        onclick="responder(7)"
+                    >
+                        7
+                    </button>
+
+
+                    <button
+                        class="btn"
+                        onclick="responder(8)"
+                    >
+                        8
+                    </button>
+
+
+                    <button
+                        class="btn"
+                        onclick="responder(10)"
+                    >
+                        10
+                    </button>
+
+
+                    <div
+                        id="resultado"
+                        class="result"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 TUTOR IA
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="ia"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        🤖 Tutor IA
+                    </h2>
+
+
+                    <div
+                        class="chat"
+                        id="chat"
+                    >
+
+                        <div class="msg bot">
+
+                            Olá! 👋 Eu sou o Tutor da StudyIA.
+                            <br><br>
+                            Pode me perguntar sobre Matemática,
+                            Português, Ciências ou outros assuntos
+                            que esteja estudando!
+
+                        </div>
+
+                    </div>
+
+
+                    <input
+                        class="chat-input"
+                        id="pergunta"
+                        placeholder="Digite sua dúvida..."
+                        onkeypress="
+                            if(event.key === 'Enter')
+                            enviar()
+                        "
+                    >
+
+
+                    <button
+                        class="mainbtn"
+                        onclick="enviar()"
+                    >
+                        Enviar 🚀
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 POMODORO
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="pomodoro"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        ⏱ Pomodoro
+                    </h2>
+
+                    <p class="soft-text">
+                        Concentre-se por 25 minutos.
+                    </p>
+
+
+                    <div
+                        class="timer"
+                        id="timer"
+                    >
+                        25:00
+                    </div>
+
+
+                    <button
+                        class="mainbtn"
+                        onclick="startPomodoro()"
+                    >
+                        ▶ Iniciar
+                    </button>
+
+
+                    <div class="pomodoro-buttons">
+
+                        <button
+                            class="btn"
+                            onclick="pausarPomodoro()"
+                        >
+                            ⏸ Pausar
+                        </button>
+
+
+                        <button
+                            class="btn"
+                            onclick="resetPomodoro()"
+                        >
+                            🔄 Resetar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 FLASHCARDS
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="flash"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        🃏 Flashcards
+                    </h2>
+
+                    <p class="soft-text">
+                        Clique no cartão para virar.
+                    </p>
+
+
+                    <div
+                        class="flashcard"
+                        onclick="flipCard(this)"
+                    >
+
+                        <div class="flash-inner">
+
+
+                            <div class="front">
+
+                                🌱
+                                <br><br>
+
+                                O que é Fotossíntese?
+
+                            </div>
+
+
+                            <div class="back">
+
+                                ☀️🌿
+                                <br><br>
+
+                                É o processo pelo qual
+                                as plantas utilizam a luz
+                                solar para produzir energia.
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 RECOMPENSAS
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="recompensa"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        🏆 Recompensas
+                    </h2>
+
+
+                    <div class="reward">
+                        🏅
+                    </div>
+
+
+                    <center>
+
+                        <div class="badge">
+
+                            ⭐ Medalha do Conhecimento
+
+                        </div>
+
+                    </center>
+
+
+                    <p
+                        style="
+                            text-align:center;
+                            margin-top:20px;
+                        "
+                    >
+
+                        Continue estudando para
+                        desbloquear novas conquistas!
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 ESTATÍSTICAS
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="stats"
+            >
+
+                <div class="card">
+
+                    <h2>
+                        📈 Seu Desempenho
+                    </h2>
+
+
+                    <div class="stat">
+                        87%
+                    </div>
+
+
+                    <p
+                        style="text-align:center"
+                        class="soft-text"
+                    >
+
+                        Seu desempenho aumentou
+                        12% esta semana! 🔥
+
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        🏆 Conquistas
+                    </h3>
+
+                    <p>
+                        🔥 7 dias estudando seguidos
+                    </p>
+
+                    <br>
+
+                    <p>
+                        ⭐
+                        <span id="statsEstrelas">
+                            120
+                        </span>
+                        pontos acumulados
+                    </p>
+
+                    <br>
+
+                    <p>
+                        📚 43 atividades concluídas
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 PERFIL
+            ====================================== -->
+
+            <div
+                class="screen"
+                id="perfil"
+            >
+
+                <div class="card">
+
+                    <div class="avatar">
+                        👩‍🎓
+                    </div>
+
+
+                    <h2
+                        style="text-align:center"
+                    >
+                        Meu Perfil
+                    </h2>
+
+
+                    <div class="profile-info">
+
+                        <p>
+                            👤 Nome:
+                            <span id="perfilNome">
+                                Estudante
+                            </span>
+                        </p>
+
+
+                        <p>
+                            ⭐ Estrelas:
+                            <span id="perfilEstrelas">
+                                120
+                            </span>
+                        </p>
+
+
+                        <p>
+                            🏅 Nível:
+                            <span id="perfilNivel">
+                                3
+                            </span>
+                        </p>
+
+
+                        <p>
+                            🎯 Missões concluídas:
+                            12
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 MENU INFERIOR
+            ====================================== -->
+
+            <div class="bottom">
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('home')"
+                >
+                    🏠
+                    <br>
+                    Início
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('quiz')"
+                >
+                    🎮
+                    <br>
+                    Quiz
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('ia')"
+                >
+                    🤖
+                    <br>
+                    IA
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('pomodoro')"
+                >
+                    ⏱
+                    <br>
+                    Foco
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('flash')"
+                >
+                    🃏
+                    <br>
+                    Cards
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('stats')"
+                >
+                    📈
+                    <br>
+                    Dados
+                </button>
+
+
+                <button
+                    class="nav"
+                    onclick="showScreen('perfil')"
+                >
+                    👤
+                    <br>
+                    Perfil
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+
+        /* =========================================
+           VARIÁVEIS
+        ========================================= */
+
+        let idadeUsuario = 0;
+
+        let estrelas = 120;
+
+        let nivel = 3;
+
+
+        let total = 1500;
+
+        let running = false;
+
+        let intervalo = null;
+
+
+        /* =========================================
+           ENTRAR E ESCOLHER TEMA
+        ========================================= */
+
+        function entrar() {
+
+            idadeUsuario = Number(
+                document
+                    .getElementById("idade")
+                    .value
+            );
+
+
+            if (
+                !idadeUsuario ||
+                idadeUsuario < 1 ||
+                idadeUsuario > 100
+            ) {
+
+                alert(
+                    "Digite uma idade válida!"
+                );
+
+                return;
+
+            }
+
+
+            document
+                .getElementById("welcome")
+                .style.display = "none";
+
+
+            document
+                .getElementById("app")
+                .style.display = "block";
+
+
+            if (idadeUsuario <= 11) {
+
+                document.body.classList.add(
+                    "kids"
+                );
+
+
+                document
+                    .getElementById("subtitle")
+                    .innerHTML =
+                    "Aprender pode ser divertido! 🌈";
+
+
+                document
+                    .getElementById("mascot")
+                    .innerHTML =
+                    "🐻";
+
+            }
+
+            else {
+
+                document.body.classList.add(
+                    "teen"
+                );
+
+
+                document
+                    .getElementById("subtitle")
+                    .innerHTML =
+                    "Estude com Inteligência Artificial";
+
+
+                document
+                    .getElementById("mascot")
+                    .innerHTML =
+                    "🤖";
+
+            }
+
+        }
+
+
+        /* =========================================
+           TROCAR TELAS
+        ========================================= */
+
+        function showScreen(id) {
+
+            document
+                .querySelectorAll(".screen")
+                .forEach(function(screen) {
+
+                    screen
+                        .classList
+                        .remove("active");
+
+                });
+
+
+            document
+                .getElementById(id)
+                .classList
+                .add("active");
+
+        }
+
+
+        /* =========================================
+           MODO CLARO / ESCURO
+        ========================================= */
+
+        function toggleTheme() {
+
+            document.body
+                .classList
+                .toggle("light");
+
+
+            const themeBtn =
+                document
+                    .getElementById("themeBtn");
+
+
+            if (
+                document.body
+                    .classList
+                    .contains("light")
+            ) {
+
+                themeBtn.innerHTML =
+                    "☀️";
+
+            }
+
+            else {
+
+                themeBtn.innerHTML =
+                    "🌙";
+
+            }
+
+        }
+
+
+        /* =========================================
+           ATUALIZAR ESTRELAS
+        ========================================= */
+
+        function atualizarEstrelas() {
+
+            document
+                .getElementById("estrelas")
+                .innerHTML =
+                estrelas;
+
+
+            document
+                .getElementById("perfilEstrelas")
+                .innerHTML =
+                estrelas;
+
+
+            document
+                .getElementById("statsEstrelas")
+                .innerHTML =
+                estrelas;
+
+        }
+
+
+        /* =========================================
+           QUIZ
+        ========================================= */
+
+        function responder(valor) {
+
+            const resultado =
+                document
+                    .getElementById("resultado");
+
+
+            if (valor === 8) {
+
+                estrelas++;
+
+
+                atualizarEstrelas();
+
+
+                resultado.innerHTML =
+                    "🎉 Parabéns! Você acertou e ganhou uma estrela! ⭐";
+
+
+                resultado.style.color =
+                    "#6BCB77";
+
+            }
+
+            else {
+
+                resultado.innerHTML =
+                    "😅 Quase! Tente novamente.";
+
+
+                resultado.style.color =
+                    "#FF7A7A";
+
+            }
+
+        }
+
+
+        /* =========================================
+           TUTOR IA
+        ========================================= */
+
+        function enviar() {
+
+            const input =
+                document
+                    .getElementById("pergunta");
+
+
+            const texto =
+                input.value.trim();
+
+
+            if (!texto) {
+
+                return;
+
+            }
+
+
+            const chat =
+                document
+                    .getElementById("chat");
+
+
+            chat.innerHTML +=
+                '<div class="msg user">' +
+                texto +
+                '</div>';
+
+
+            input.value = "";
+
+
+            chat.scrollTop =
+                chat.scrollHeight;
+
+
+            setTimeout(function() {
+
+                let resposta =
+                    gerarResposta(
+                        texto
+                    );
+
+
+                chat.innerHTML +=
+                    '<div class="msg bot">' +
+                    resposta +
+                    '</div>';
+
+
+                chat.scrollTop =
+                    chat.scrollHeight;
+
+            }, 500);
+
+        }
+
+
+        /* =========================================
+           RESPOSTAS DO TUTOR
+        ========================================= */
+
+        function gerarResposta(texto) {
+
+            texto =
+                texto.toLowerCase();
+
+
+            if (
+                texto.includes("matemática") ||
+                texto.includes("matematica")
+            ) {
+
+                return `
+                    🧮 Vamos estudar Matemática!
+
+                    <br><br>
+
+                    Leia a questão com calma,
+                    identifique os números e
+                    resolva passo a passo.
+                `;
+
+            }
+
+
+            if (
+                texto.includes("português") ||
+                texto.includes("portugues")
+            ) {
+
+                return `
+                    📖 Para estudar Português,
+                    procure identificar o tema,
+                    as palavras principais e
+                    pratique com exercícios.
+                `;
+
+            }
+
+
+            if (
+                texto.includes("ciência") ||
+                texto.includes("ciencia")
+            ) {
+
+                return `
+                    🔬 A Ciência fica mais fácil
+                    quando entendemos os processos
+                    passo a passo!
+
+                    <br><br>
+
+                    Me diga qual assunto você
+                    quer aprender.
+                `;
+
+            }
+
+
+            return `
+                🤖 Entendi sua dúvida!
+
+                <br><br>
+
+                Tente dividir o conteúdo em
+                pequenas partes e estudar uma
+                de cada vez.
+
+                <br><br>
+
+                Depois faça exercícios para
+                testar o que aprendeu! 📚✨
+            `;
+
+        }
+
+
+        /* =========================================
+           ATUALIZAR POMODORO
+        ========================================= */
+
+        function atualizarTimer() {
+
+            const minutos =
+                Math.floor(
+                    total / 60
+                );
+
+
+            const segundos =
+                total % 60;
+
+
+            document
+                .getElementById("timer")
+                .innerHTML =
+
+                String(minutos)
+                    .padStart(2, "0")
+
+                +
+
+                ":"
+
+                +
+
+                String(segundos)
+                    .padStart(2, "0");
+
+        }
+
+
+        /* =========================================
+           INICIAR POMODORO
+        ========================================= */
+
+        function startPomodoro() {
+
+            if (running) {
+
+                return;
+
+            }
+
+
+            running = true;
+
+
+            intervalo =
+                setInterval(function() {
+
+                    total--;
+
+
+                    atualizarTimer();
+
+
+                    if (total <= 0) {
+
+                        clearInterval(
+                            intervalo
+                        );
+
+
+                        running = false;
+
+
+                        document
+                            .getElementById("timer")
+                            .innerHTML =
+                            "🎉 Fim!";
+
+
+                        estrelas += 5;
+
+
+                        atualizarEstrelas();
+
+
+                        alert(
+                            "Parabéns! Você concluiu uma sessão de foco e ganhou 5 estrelas! ⭐"
+                        );
+
+
+                        total = 1500;
+
+                    }
+
+                }, 1000);
+
+        }
+
+
+        /* =========================================
+           PAUSAR POMODORO
+        ========================================= */
+
+        function pausarPomodoro() {
+
+            clearInterval(
+                intervalo
+            );
+
+
+            running = false;
+
+        }
+
+
+        /* =========================================
+           RESETAR POMODORO
+        ========================================= */
+
+        function resetPomodoro() {
+
+            clearInterval(
+                intervalo
+            );
+
+
+            running = false;
+
+
+            total = 1500;
+
+
+            atualizarTimer();
+
+        }
+
+
+        /* =========================================
+           VIRAR FLASHCARD
+        ========================================= */
+
+        function flipCard(card) {
+
+            card
+                .classList
+                .toggle("flip");
+
+        }
+
+
+        /* =========================================
+           INICIAR VALORES
+        ========================================= */
+
+        atualizarEstrelas();
+
+        atualizarTimer();
+
+
+    </script>
+
+
+</body>
+</html>
